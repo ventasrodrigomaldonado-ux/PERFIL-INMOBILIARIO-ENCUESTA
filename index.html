@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11100e">
-  <meta name="description" content="Comparte qué estás buscando y recibe atención inmobiliaria personalizada de Rodrigo Maldonado.">
-  <title>Cuéntame qué estás buscando | Rodrigo Maldonado</title>
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Comparte qué propiedad estás buscando y recibe atención inmobiliaria personalizada de Rodrigo Maldonado.">
+  <title>Encuesta inmobiliaria | Rodrigo Maldonado</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/encuesta.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js" defer></script>
@@ -28,14 +28,52 @@
       <div class="heading">
         <span class="eyebrow">ATENCIÓN PERSONALIZADA</span>
         <h1 id="page-title">¿Qué es lo que estás buscando?</h1>
-        <p>Cuéntame un poco sobre lo que buscas.</p>
+        <p>Responde estas preguntas con tus propias palabras para conocer mejor lo que necesitas.</p>
       </div>
 
       <form id="property-interest-form" novalidate>
-        <div class="field field-wide">
-          <label for="interest_details">Tu búsqueda</label>
-          <textarea id="interest_details" name="interest_details" rows="7" minlength="100" maxlength="5000" required></textarea>
-          <span class="field-note">Mínimo 100 caracteres.</span>
+        <div class="question-field">
+          <label for="property_type">1. ¿Qué tipo de propiedad te interesa?</label>
+          <input class="answer-input" id="property_type" name="property_type" type="text" maxlength="250" autocomplete="off" required>
+        </div>
+
+        <div class="question-field">
+          <label for="purchase_goal">2. ¿Para qué te gustaría adquirirla?</label>
+          <input class="answer-input" id="purchase_goal" name="purchase_goal" type="text" maxlength="250" autocomplete="off" required>
+        </div>
+
+        <div class="question-field question-wide">
+          <label for="preferred_zone">3. ¿En qué ciudad, zona o ubicación te gustaría encontrarla?</label>
+          <input class="answer-input" id="preferred_zone" name="preferred_zone" type="text" maxlength="350" autocomplete="off" required>
+        </div>
+
+        <div class="question-field question-wide">
+          <label for="property_features">4. ¿Qué características necesitas que tenga la propiedad?</label>
+          <textarea class="answer-input answer-long" id="property_features" name="property_features" rows="3" maxlength="1200" required></textarea>
+        </div>
+
+        <div class="question-field">
+          <label for="budget">5. ¿Qué presupuesto aproximado tienes contemplado?</label>
+          <input class="answer-input" id="budget" name="budget" type="text" maxlength="250" autocomplete="off" required>
+        </div>
+
+        <div class="question-field">
+          <label for="payment_method">6. ¿Cómo planeas realizar la compra?</label>
+          <input class="answer-input" id="payment_method" name="payment_method" type="text" maxlength="300" autocomplete="off" required>
+        </div>
+
+        <div class="question-field question-wide">
+          <label for="purchase_timeline">7. ¿En qué plazo te gustaría concretar la compra?</label>
+          <input class="answer-input" id="purchase_timeline" name="purchase_timeline" type="text" maxlength="250" autocomplete="off" required>
+        </div>
+
+        <div class="question-field question-wide">
+          <label for="additional_notes">8. ¿Hay algún otro detalle que consideres importante que conozcamos?</label>
+          <textarea class="answer-input answer-long" id="additional_notes" name="additional_notes" rows="3" maxlength="1000"></textarea>
+        </div>
+
+        <div class="section-divider question-wide">
+          <span>DATOS DE CONTACTO</span>
         </div>
 
         <div class="field">
