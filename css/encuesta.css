@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  --background: #11100e;
-  --surface: #1a1815;
-  --surface-soft: #211e19;
-  --gold: #c9a96e;
-  --gold-light: #e0c58f;
-  --text: #f3eee5;
-  --muted: #aaa296;
-  --line: rgba(201, 169, 110, 0.24);
+  --background: #101010;
+  --surface: #171717;
+  --surface-soft: #202020;
+  --gold: #d4af37;
+  --gold-light: #f4e7bd;
+  --text: #f4f1e8;
+  --muted: #aaa69c;
+  --line: rgba(212, 175, 55, 0.25);
   --danger: #e1a19a;
 }
 
@@ -24,10 +24,10 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--text);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Montserrat", sans-serif;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(201, 169, 110, 0.10), transparent 42%),
-    linear-gradient(145deg, #15130f 0%, #0e0d0b 58%, #17140f 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.09), transparent 44%),
+    linear-gradient(145deg, #151515 0%, #0d0d0d 58%, #171717 100%);
 }
 
 .page-shell {
@@ -39,11 +39,11 @@ body {
 }
 
 .survey-card {
-  width: min(100%, 720px);
+  width: min(100%, 820px);
   padding: 42px 48px 30px;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: linear-gradient(155deg, rgba(31, 28, 23, 0.98), rgba(20, 19, 16, 0.98));
+  background: linear-gradient(155deg, rgba(29, 29, 29, 0.98), rgba(17, 17, 17, 0.98));
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
 }
 
@@ -60,7 +60,7 @@ body {
   height: 58px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(201, 169, 110, 0.5);
+  border: 1px solid rgba(212, 175, 55, 0.55);
 }
 
 .brand-copy {
@@ -70,7 +70,7 @@ body {
 }
 
 .brand-name {
-  color: var(--gold-light);
+  color: var(--gold);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.19em;
@@ -83,7 +83,7 @@ body {
 }
 
 .heading {
-  padding: 38px 0 26px;
+  padding: 38px 0 29px;
 }
 
 .eyebrow {
@@ -94,7 +94,7 @@ body {
 }
 
 h1 {
-  max-width: 590px;
+  max-width: 650px;
   margin: 13px 0 10px;
   color: var(--text);
   font-family: "Playfair Display", serif;
@@ -106,16 +106,17 @@ h1 {
 .heading p {
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 21px 18px;
+  gap: 20px 18px;
 }
 
+.question-field,
 .field {
   display: flex;
   flex-direction: column;
@@ -123,48 +124,73 @@ form {
   min-width: 0;
 }
 
-.field-wide {
+.question-wide,
+.field-wide,
+.section-divider {
   grid-column: 1 / -1;
 }
 
+.question-field label,
 .field label {
-  color: #e9dfce;
+  color: #f0e6ce;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  line-height: 1.55;
+  letter-spacing: 0.015em;
 }
 
 input,
 textarea {
   width: 100%;
   min-width: 0;
-  padding: 14px 15px;
-  border: 1px solid rgba(201, 169, 110, 0.27);
-  border-radius: 9px;
+  padding: 13px 15px;
+  border: 1px solid rgba(212, 175, 55, 0.27);
+  border-radius: 8px;
   outline: none;
   color: var(--text);
-  background: rgba(8, 8, 7, 0.48);
+  background: rgba(7, 7, 7, 0.62);
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
+input {
+  min-height: 47px;
+}
+
 textarea {
-  min-height: 168px;
+  min-height: 92px;
   resize: vertical;
   line-height: 1.65;
+}
+
+textarea.answer-long {
+  min-height: 112px;
 }
 
 input:focus,
 textarea:focus {
   border-color: var(--gold);
-  background: rgba(8, 8, 7, 0.72);
-  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.09);
+  background: rgba(5, 5, 5, 0.82);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.09);
 }
 
-.field-note {
-  color: #8f887c;
-  font-size: 11px;
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 8px 0 0;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.section-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
 }
 
 .consent {
@@ -173,16 +199,18 @@ textarea:focus {
   align-items: flex-start;
   gap: 11px;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.55;
+  font-size: 11px;
+  line-height: 1.65;
   cursor: pointer;
 }
 
 .consent input {
   width: 16px;
   height: 16px;
+  min-height: 16px;
   flex: 0 0 16px;
   margin: 1px 0 0;
+  padding: 0;
   accent-color: var(--gold);
 }
 
@@ -192,11 +220,11 @@ button {
   min-width: 190px;
   padding: 13px 24px;
   border: 1px solid var(--gold);
-  border-radius: 7px;
+  border-radius: 6px;
   color: #17130d;
-  background: linear-gradient(135deg, var(--gold-light), #b99151);
-  font-family: inherit;
-  font-size: 13px;
+  background: linear-gradient(135deg, #e5c75e, #d4af37);
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -218,8 +246,8 @@ button:disabled {
   min-height: 20px;
   margin: -8px 0 0;
   color: var(--gold-light);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .form-status.error {
@@ -234,9 +262,9 @@ button:disabled {
   margin-top: 25px;
   padding-top: 19px;
   border-top: 1px solid var(--line);
-  color: #817a70;
-  font-size: 11px;
-  line-height: 1.5;
+  color: #817d74;
+  font-size: 10px;
+  line-height: 1.6;
 }
 
 .footer a {
@@ -249,7 +277,7 @@ button:disabled {
   text-decoration: underline;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
   .page-shell {
     align-items: start;
     padding: 16px 12px;
@@ -278,7 +306,9 @@ button:disabled {
     gap: 18px;
   }
 
+  .question-wide,
   .field-wide,
+  .section-divider,
   .consent,
   button,
   .form-status {
