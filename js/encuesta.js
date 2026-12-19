@@ -99,19 +99,23 @@
 
       if (error) throw error;
 
+      const separator = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
       const whatsappMessage = [
-        "NUEVA SOLICITUD INMOBILIARIA",
-        "",
+        "🏡 NUEVA SOLICITUD INMOBILIARIA",
+        separator,
         "DATOS DE CONTACTO",
+        separator,
         "Nombre: " + fullName,
         "Teléfono / WhatsApp: " + rawPhone,
         "Correo: " + email,
         "",
+        separator,
         "DETALLES DE LA BÚSQUEDA",
+        separator,
         ...answers.map(([question, answer], index) =>
           (index + 1) + ". " + question + ":\\n" + (answer || "Sin respuesta")
         ),
-        "",
+        separator,
         "Origen: Encuesta de mi perfil inmobiliario"
       ].join("\\n");
 
