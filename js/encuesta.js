@@ -89,6 +89,9 @@
     button.disabled = true;
     button.textContent = "Enviando…";
 
+    // Abrimos una pestaña desde el gesto del usuario para evitar bloqueos del navegador.
+    const whatsappWindow = window.open("about:blank", "_blank");
+
     try {
       const { error } = await client
         .from("rm_property_leads")
@@ -96,9 +99,34 @@
 
       if (error) throw error;
 
+      const whatsappMessage = [
+        "NUEVA SOLICITUD INMOBILIARIA",
+        "",
+        "DATOS DE CONTACTO",
+        "Nombre: " + fullName,
+        "Teléfono / WhatsApp: " + rawPhone,
+        "Correo: " + email,
+        "",
+        "DETALLES DE LA BÚSQUEDA",
+        ...answers.map(([question, answer], index) =>
+          (index + 1) + ". " + question + ":\\n" + (answer || "Sin respuesta")
+        ),
+        "",
+        "Origen: Encuesta de mi perfil inmobiliario"
+      ].join("\\n");
+
+      const whatsappUrl = "https://wa.me/523221340289?text=" + encodeURIComponent(whatsappMessage);
+
+      if (whatsappWindow) {
+        whatsappWindow.location.href = whatsappUrl;
+      } else {
+        window.location.href = whatsappUrl;
+      }
+
       form.reset();
-      showStatus("Gracias. Recibimos tu solicitud y nos pondremos en contacto contigo.");
+      showStatus("Solicitud guardada. WhatsApp se abrió con el mensaje listo para enviar.");
     } catch (error) {
+      if (whatsappWindow) whatsappWindow.close();
       console.error("No se pudo registrar la solicitud inmobiliaria.", error);
       showStatus("No pudimos enviar tu solicitud en este momento. Revisa tu conexión e inténtalo nuevamente.", true);
     } finally {
